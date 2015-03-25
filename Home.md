@@ -1,9 +1,7 @@
-#summary How to run and configure spectrawl
-
 # Usage
 
 ## In a nutshell 
-With spectrawl you can explore peak mass differences (`Δm`) in MS2 spectra. All mass differences between all peaks of a given spectrum (an optional noise filtering step can be performed first) are computed and put into a frequency diagram. The size of the bins and the lower and upper boundaries are user definable. To look for specific mass differences and/or M/Z ratios, several [Usage#Filters filters] are provided. Spectrawl supports import from [http://code.google.com/p/ms-lims ms_lims] and from spectra in MGF format.
+With spectrawl you can explore peak mass differences (`Δm`) in MS2 spectra. All mass differences between all peaks of a given spectrum (an optional noise filtering step can be performed first) are computed and put into a frequency diagram. The size of the bins and the lower and upper boundaries are user definable. To look for specific mass differences and/or M/Z ratios, several [Usage#Filters filters] are provided. Spectrawl supports import from [ms-lims](http://code.google.com/p/ms-lims) and from spectra in MGF format.
 
 ## Configuration
 The configuration file can be found in the _resources_ folder. These file can be edited by the user if necessary. If no files are found in the _resources_ directory, default values will be used instead. 
@@ -24,9 +22,9 @@ Most of the parameter values in this file should be left to their default values
 Run spectrawl by double clicking the .jar file in the spectrawl-x.y.z folder. First, it will try to connect to the database. If no connection with a ms_lims database could be achieved, a warning message is shown and only MGF input will be supported.
 
 It is possible that you need more than the default memory to run spectrawl. In case of any memory issues, open a command line window and execute the following command in the `spectrawl-x.y.z` folder where the _.jar_ file is located:
-{{{
+```
 java -jar spectrawl-<version>.jar -Xms4g -Xmx4g
-}}}
+```
 and adjust the memory (4 gigabyte in this case) accordingly.
 
 Once spectrawl is up and running, you can select a ms_lims experiment or a MGF file(s), apply some [Usage#Filters filters] and let it spin. 
@@ -60,4 +58,4 @@ This filter looks for given M/Z ratios in spectra.
 This filter looks for given mass values relative to the precursor value. A negative value is subtracted from the precursor, a positive value is added.
 
 ## Output
-When spectrawl has finished processing, the initial number of spectra and the number that have passed the filter(s) are shown. The intensities chart shows the 50% quantiles of the highest intensity and the intensity sum in each bin, across all (filtered) spectra. You can browse through the spectra in the _spectra_ tab (click above one peak and then above another the calculate the `Δm`, do _ctrl_ + mouse click to undo). 
+When spectrawl has finished processing, the initial number of spectra and the number that have passed the filter(s) are shown. The intensities chart shows the 50% quantiles of the highest intensity and the intensity sum in each bin, across all (filtered) spectra. You can browse through the spectra in the _spectra_ tab (click above one peak and then above another the calculate the `Δm`, do *ctrl* + mouse click to undo). 
